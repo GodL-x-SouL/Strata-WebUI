@@ -356,6 +356,16 @@ export function studioTunnelState(value) {
   return result;
 }
 
+/** Inference API tunnel DTO for Studio; kept separate from private Studio-manager sharing. */
+export function studioApiTunnelState(value) {
+  if (!object(value)) return null;
+  const result = clean(pick(value, ['status', 'mode', 'url', 'error', 'warning', 'installed', 'originUrl']));
+  if (Object.hasOwn(value, 'error')) result.error = studioDiagnosticText(value.error);
+  if (Object.hasOwn(value, 'warning')) result.warning = studioDiagnosticText(value.warning);
+  if (object(value.connector)) result.connector = clean(pick(value.connector, ['version', 'label', 'summary']));
+  return result;
+}
+
 function studioRequest(value) {
   if (!object(value)) return null;
   const result = diagnostic(pick(value, REQUEST_FIELDS));
@@ -369,6 +379,7 @@ export function studioServingState(value) {
   if (Object.hasOwn(value, 'localUrl')) result.baseUrl = value.localUrl;
   if (Array.isArray(value.requests)) result.requests = value.requests.map(studioRequest).filter(Boolean);
   if (object(value.access)) result.access = clean(pick(value.access, ['apiKeySet']));
+  if (object(value.tunnel)) result.tunnel = studioApiTunnelState(value.tunnel);
   return result;
 }
 
@@ -593,6 +604,7 @@ export function studioApiResponse(path, value) {
   if (route === '/api/setup' || route === '/api/setup/step' || route === '/api/setup/complete') return studioSetupState(value);
   if (route === '/api/models') return studioModelLibrary(value);
   if (route === '/api/serving' || /^\/api\/serving\/requests\/[^/]+\/cancel$/.test(route)) return studioServingState(value);
+  if (route === '/api/serving/tunnel') return object(value) && Object.hasOwn(value, 'running') ? studioServingState(value) : studioApiTunnelState(value);
   if (route === '/api/monitor') return studioMonitorState(value);
   if (route === '/api/engines') return studioEngineList(value);
   if (route === '/api/engine/first-run') return studioEngineFirstRun(value);

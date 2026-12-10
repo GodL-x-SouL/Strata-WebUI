@@ -28,11 +28,11 @@ const REMOTE_OPERATION_FIELDS = {
   'update-engine': new Set(['firstRun', 'withControl', 'stopModel']),
   remove: new Set(['model']),
 };
-const REMOTE_SERVING_FIELDS = new Set(['pauseServing']);
+const REMOTE_SERVING_FIELDS = new Set(['pauseServing', 'apiKey']);
 const REMOTE_TUNNEL_FIELDS = new Set(['action', 'mode', 'hostname', 'token']);
 const READ_ROUTES = new Set([
   '/api/health', '/api/hardware', '/api/monitor', '/api/setup', '/api/models', '/api/events',
-  '/api/serving', '/api/control/status', '/api/engine/first-run', '/api/engines', '/api/engine/job',
+  '/api/serving', '/api/serving/tunnel', '/api/control/status', '/api/engine/first-run', '/api/engines', '/api/engine/job',
   '/api/native', '/api/native/ram-reserve', '/api/native/model-port', '/api/native/prompt-cache-spread',
   '/api/native/benchmark', '/api/native/tune/status', '/api/native/tune/effective',
   '/api/native/tune/presets', '/api/updates/check', '/api/locale',
@@ -40,7 +40,7 @@ const READ_ROUTES = new Set([
 const WRITE_ROUTES = new Set([
   '/api/setup/step', '/api/setup/complete', '/api/native/plan', '/api/native/operations',
   '/api/native/engine-restart/dismiss', '/api/native/tune/off', '/api/native/tune/undo',
-  '/api/serving', '/api/shell/prefs',
+  '/api/serving', '/api/serving/tunnel', '/api/shell/prefs',
 ]);
 const HOP_HEADERS = new Set(['connection', 'keep-alive', 'proxy-authenticate', 'proxy-authorization', 'te', 'trailer', 'transfer-encoding', 'upgrade']);
 const STATIC_PREFIXES = ['/assets/', '/icons/', '/fonts/', '/brand/'];
@@ -419,6 +419,11 @@ export function createStudioGateway({ originPort, port = 0, tunnel = () => null,
         let body;
         try { body = await readBody(req, 64 * 1024); } catch { return error(res, 400, 'Serving settings must be JSON.'); }
         if (!body || typeof body !== 'object' || Array.isArray(body) || Object.keys(body).some(key => !REMOTE_SERVING_FIELDS.has(key))) return error(res, 403, 'That serving setting is not available in Studio.');
+        return proxy(originPort, req, res, upstreamPath, Buffer.from(JSON.stringify(body)));
+      }
+      if (path === '/api/serving/tunnel' && method === 'POST') {
+        let body;
+        try { body = remoteTunnelInput(await readBody(req, 64 * 1024)); } catch { return error(res, 400, 'The API tunnel request must be JSON.'); }
         return proxy(originPort, req, res, upstreamPath, Buffer.from(JSON.stringify(body)));
       }
       if (path === '/api/shell/prefs' && method === 'POST') {

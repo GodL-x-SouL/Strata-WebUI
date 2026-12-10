@@ -3665,5 +3665,6 @@
   "studioEngineListError": "Strata가 다운로드 목록을 읽지 못해 아직 엔진을 선택할 수 없습니다. 다시 시도를 누르세요.",
   "studioModelFolder": "Strata 모델 폴더",
   "studioDomainRoute": "Strata는 이 Cloudflare 경로를 Strata API로 계속 연결합니다.",
-  "studioDomainAutomatic": "Strata가 이 Cloudflare 경로를 자동으로 구성합니다. 서비스 URL을 복사할 필요가 없습니다."
+  "studioDomainAutomatic": "Strata가 이 Cloudflare 경로를 자동으로 구성합니다. 서비스 URL을 복사할 필요가 없습니다.",
+  "apiTunnel": "API 터널"
 }

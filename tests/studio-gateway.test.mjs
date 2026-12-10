@@ -397,7 +397,7 @@ test('Studio cannot edit local tools, engine arguments or hidden serving and she
     assert.deepEqual(JSON.parse(seen.at(-1).body), { values: { parallel: 2, env: { STRATA_KVA: '1' } } });
 
     assert.equal((await request(base, '/api/serving', { method: 'PATCH', body: '{"apiKey":"new-key","pauseServing":true,"trustedOrigins":["https://evil.example"]}', headers })).status, 403);
-    assert.equal((await request(base, '/api/serving', { method: 'PATCH', body: '{"apiKey":"new-key","pauseServing":true}', headers })).status, 403);
+    assert.equal((await request(base, '/api/serving', { method: 'PATCH', body: '{"apiKey":"new-key","pauseServing":true}', headers })).status, 200);
     assert.equal((await request(base, '/api/serving', { method: 'PATCH', body: '{"pauseServing":true}', headers })).status, 200);
     assert.equal(seen.at(-1).url, '/api/serving?surface=studio');
     assert.deepEqual(JSON.parse(seen.at(-1).body), { pauseServing: true });
@@ -521,7 +521,7 @@ test('Studio filters setup progress and keeps only guided management choices', a
   } finally { await stop(); }
 });
 
-test('Studio exposes a narrow manager tunnel DTO and refuses inference-tunnel routes', async () => {
+test('Studio exposes separate API tunnel routes while manager tunnel DTO stays narrow', async () => {
   const rawTunnel = {
     status: 'connected', mode: 'domain', url: 'https://strata.example', installed: true,
     originUrl: 'http://127.0.0.1:8080', token: 'browser-secret',
@@ -540,16 +540,22 @@ test('Studio exposes a narrow manager tunnel DTO and refuses inference-tunnel ro
     const cookie = await loginCookie(gateway, base);
     const headers = { cookie, origin: base, 'content-type': 'application/json' };
     const before = seen.length;
-    assert.equal((await request(base, '/api/serving/tunnel?surface=desktop', { headers })).status, 404);
+    assert.equal((await request(base, '/api/serving/tunnel?surface=desktop', { headers })).status, 200);
     assert.equal((await request(base, '/api/serving/tunnel', {
       method: 'POST', headers,
-      body: JSON.stringify({ action: 'start', mode: 'domain', hostname: 'strata.example', token: 'browser-secret' }),
-    })).status, 404);
-    assert.equal(seen.length, before);
+      body: JSON.stringify({ action: 'start', mode: 'domain', hostname: 'api.example', token: 'browser-secret', originUrl: 'http://evil.example', command: 'evil' }),
+    })).status, 200);
+    assert.equal(seen.length, before + 2);
+    assert.deepEqual(JSON.parse(seen.at(-1).body), { action: 'start', mode: 'domain', hostname: 'api.example', token: 'browser-secret' });
 
     const serving = JSON.parse((await request(base, '/api/serving', { headers })).body);
     assert.equal(serving.apiKey, undefined);
-    assert.equal(serving.tunnel, undefined);
+    assert.equal(serving.tunnel.status, 'connected');
+    assert.equal(serving.tunnel.url, 'https://strata.example');
+    assert.equal(serving.tunnel.token, undefined);
+    assert.equal(serving.tunnel.external, undefined);
+    assert.equal(serving.tunnel.connector.path, undefined);
+    assert.equal(serving.tunnel.connector.source, undefined);
     assert.deepEqual(serving.access, { apiKeySet: true });
 
     const studio = await request(base, '/api/studio/tunnel', { method: 'POST', body: '{"action":"start","mode":"quick","token":"ignored"}', headers });

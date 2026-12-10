@@ -3665,5 +3665,6 @@
   "studioEngineListError": "O Strata não conseguiu ler sua lista de downloads e ainda não pode escolher um motor. Pressione Tentar novamente.",
   "studioModelFolder": "Pasta de modelos do Strata",
   "studioDomainRoute": "O Strata mantém esta rota do Cloudflare apontada para sua API do Strata.",
-  "studioDomainAutomatic": "O Strata configura esta rota do Cloudflare automaticamente. Não é necessário copiar uma URL de serviço."
+  "studioDomainAutomatic": "O Strata configura esta rota do Cloudflare automaticamente. Não é necessário copiar uma URL de serviço.",
+  "apiTunnel": "Túnel de API"
 }

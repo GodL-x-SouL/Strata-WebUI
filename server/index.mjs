@@ -1739,11 +1739,9 @@ async function api(req, res, path, method, url) {
 
   // --- serving ------------------------------------------------------------
   if (path === '/api/serving/tunnel' && method === 'GET') {
-    if (url.searchParams.get('surface') === 'studio') return error(res, 403, 'The inference tunnel is managed only on the computer running Strata.');
     return json(res, 200, await cloudflare.inspect());
   }
   if (path === '/api/serving/tunnel' && method === 'POST') {
-    if (url.searchParams.get('surface') === 'studio') return error(res, 403, 'The inference tunnel is managed only on the computer running Strata.');
     try { const body = await readBody(req); if (body.action === 'stop') await cloudflare.stop(); else if (body.action === 'start') await cloudflare.start(body); else if (body.action === 'prepare') await cloudflare.prepare(); else throw new Error('Unknown tunnel action.'); return json(res, 200, serving.state()); }
     catch(e) { return error(res, 400, e.message); }
   }
@@ -1762,7 +1760,7 @@ async function api(req, res, path, method, url) {
   if (path === '/api/serving' && method === 'PATCH') {
     const body = await readBody(req);
     if(url.searchParams.get('surface')==='studio'){
-      const allowed=new Set(['pauseServing']);
+      const allowed=new Set(['pauseServing','apiKey']);
       if(Object.keys(body??{}).some(key=>!allowed.has(key)))return error(res,403,'That serving setting is not available in Studio.');
     }
     const value = serving.patch(body);

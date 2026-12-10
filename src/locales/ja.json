@@ -3665,5 +3665,6 @@
   "studioEngineListError": "Strata はダウンロード一覧を読み込めなかったため、まだエンジンを選択できません。「再試行」を押してください。",
   "studioModelFolder": "Strata モデルフォルダー",
   "studioDomainRoute": "Strata はこの Cloudflare ルートを Strata API に向けた状態で維持します。",
-  "studioDomainAutomatic": "Strata はこの Cloudflare ルートを自動設定します。サービス URL をコピーする必要はありません。"
+  "studioDomainAutomatic": "Strata はこの Cloudflare ルートを自動設定します。サービス URL をコピーする必要はありません。",
+  "apiTunnel": "API トンネル"
 }

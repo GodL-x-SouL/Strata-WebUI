@@ -165,7 +165,10 @@ test('Studio HTTP and event projections remove credentials, local sharing and co
   assert.equal(serving.trustedOrigins, undefined);
   assert.equal(serving.mcpTools, undefined);
   assert.equal(serving.apiKey, undefined);
-  assert.equal(serving.tunnel, undefined);
+  assert.equal(serving.tunnel.token, undefined);
+  assert.equal(serving.tunnel.external, undefined);
+  assert.equal(serving.tunnel.connector.path, undefined);
+  assert.equal(serving.tunnel.connector.source, undefined);
   assert.deepEqual(serving.access, { apiKeySet: true });
   assert.equal(serving.baseUrl, 'http://127.0.0.1:8080/v1');
   assert.equal(serving.requests[0].error, 'Failed [local path]');

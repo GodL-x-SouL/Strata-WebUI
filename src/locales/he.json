@@ -3665,5 +3665,6 @@
   "studioEngineListError": "Strata לא הצליח לקרוא את רשימת ההורדות ולכן עדיין לא יכול לבחור מנוע. לחצו על ניסיון חוזר.",
   "studioModelFolder": "תיקיית המודלים של Strata",
   "studioDomainRoute": "Strata שומר על נתיב Cloudflare הזה מכוון אל API של Strata.",
-  "studioDomainAutomatic": "Strata מגדיר את נתיב Cloudflare הזה אוטומטית. אין צורך להעתיק כתובת שירות."
+  "studioDomainAutomatic": "Strata מגדיר את נתיב Cloudflare הזה אוטומטית. אין צורך להעתיק כתובת שירות.",
+  "apiTunnel": "מנהרת API"
 }

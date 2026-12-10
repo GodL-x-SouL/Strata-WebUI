@@ -3665,5 +3665,6 @@
   "studioEngineListError": "Strata не смог прочитать список загрузок и пока не может выбрать движок. Нажмите «Повторить».",
   "studioModelFolder": "Папка моделей Strata",
   "studioDomainRoute": "Strata поддерживает этот маршрут Cloudflare, направленный на ваш API Strata.",
-  "studioDomainAutomatic": "Strata настраивает этот маршрут Cloudflare автоматически. Копировать URL службы не нужно."
+  "studioDomainAutomatic": "Strata настраивает этот маршрут Cloudflare автоматически. Копировать URL службы не нужно.",
+  "apiTunnel": "API-туннель"
 }

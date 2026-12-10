@@ -3665,5 +3665,6 @@
   "studioEngineListError": "Strata 无法读取下载列表，因此暂时无法选择引擎。请按“重试”。",
   "studioModelFolder": "Strata 模型文件夹",
   "studioDomainRoute": "Strata 会将此 Cloudflare 路由持续指向您的 Strata API。",
-  "studioDomainAutomatic": "Strata 会自动配置此 Cloudflare 路由，无需复制服务 URL。"
+  "studioDomainAutomatic": "Strata 会自动配置此 Cloudflare 路由，无需复制服务 URL。",
+  "apiTunnel": "API 隧道"
 }
