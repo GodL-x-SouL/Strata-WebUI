@@ -23,7 +23,7 @@ function problem(issues: string[]): { message: string; next: string } {
     if (has(/unsupported_architecture|unsupported_or_missing_architecture/))
         return { message: 'This model type isn’t supported by the Strata engine.', next: 'Add it as a Custom model API instead: start it with llama-server, then open Settings > Models > Add model provider > Custom model API.' };
     if (has(/unrecognized_or_unsupported_model_variant|expert_quantization|tokenizer/))
-        return { message: 'Strata can’t run these files yet.', next: 'Strata runs the Qwen3.8-Flash-Next models. Download one from Models, or choose a folder with its files.' };
+        return { message: 'Strata can’t run these files yet.', next: 'Strata runs Qwen3.8-Flash-Next, Qwen3.6-35B-A3B, Qwen4-35B-A3B, HY-4 Flash and Inkling-2-Mini. Download one from Models, or choose a folder with its files.' };
     return { message: 'These files could not be checked.', next: 'Check that the folder holds complete GGUF files, then try again. The file named under Details says what is wrong with it.' };
 }
 
